@@ -1,0 +1,984 @@
+@property --c {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1f5fa8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  counter-reset: notes;
+}
+
+a {
+  color: inherit;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.bm {
+  position: absolute;
+  opacity: 0;
+}
+
+.bm:checked {
+  counter-increment: notes;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 100px;
+  color: white;
+  background:
+    radial-gradient(circle at 25% 0, color-mix(in srgb, var(--c) 60%, black), transparent 70%),
+    color-mix(in srgb, var(--c) 15%, black);
+  transition: --c 0.8s;
+}
+
+section {
+  max-width: 1180px;
+  margin: 80px auto 0;
+  padding: 0 5vw;
+}
+
+h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: normal;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c) 40%, white);
+}
+
+.lead {
+  max-width: 520px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--c) 40%, white);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 5vw;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+nav a {
+  font-size: 13px;
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+nav .notes-btn {
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: white;
+  color: #111;
+  font-weight: bold;
+  opacity: 1;
+}
+
+.num::before {
+  content: counter(notes);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.text {
+  display: none;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 56px;
+  font-weight: normal;
+}
+
+.by {
+  margin: 8px 0 14px;
+  opacity: 0.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats small,
+.tier small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.stats b {
+  display: block;
+  margin-top: 6px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 99px;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.solid {
+  background: white;
+  border-color: white;
+  color: #111;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.lasting {
+  margin: 8px 0 0;
+  opacity: 0.8;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 70%, white), color-mix(in srgb, var(--c) 70%, black));
+}
+
+.photo {
+  display: none;
+  max-width: 80%;
+  max-height: 380px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  counter-reset: shown;
+}
+
+.card {
+  counter-increment: shown;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: white;
+}
+
+.pic {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 190px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--k) 60%, white), var(--k));
+}
+
+.pic img {
+  height: 84%;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.card:hover .pic img {
+  transform: scale(1.1);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 6px 0;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c) 40%, white);
+}
+
+.card h3 {
+  margin: 6px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.card p {
+  margin: 0 6px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto 6px 6px;
+}
+
+.link {
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.save {
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: white;
+  color: #111;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.t2,
+.on {
+  display: none;
+}
+
+.count {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.count::before {
+  content: "Showing " counter(shown) " studies";
+}
+
+.evolve {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  height: 320px;
+  padding-bottom: 22px;
+  border-bottom: 6px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 55%, white), color-mix(in srgb, var(--c) 60%, black));
+}
+
+.shelf img {
+  height: 150px;
+  transition: 0.3s;
+}
+
+.shelf img:nth-child(even) {
+  height: 195px;
+}
+
+.shelf img:hover {
+  transform: translateY(-10px);
+}
+
+.pyr {
+  display: none;
+  margin: 18px 0 22px;
+}
+
+.tier {
+  margin: 8px auto;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.tier.a {
+  width: 62%;
+}
+
+.tier.b {
+  width: 82%;
+}
+
+.tier.c {
+  width: 100%;
+}
+
+.tier span {
+  display: inline-block;
+  margin: 8px 4px 0;
+  padding: 3px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  font-size: 12px;
+}
+
+.tier span:hover {
+  background: white;
+  color: #111;
+}
+
+.saved {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.empty {
+  grid-column: 1 / 4;
+  margin: 0;
+  padding: 26px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.bm:checked ~ .page .empty {
+  display: none;
+}
+
+.note {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.note img {
+  height: 54px;
+}
+
+.note b {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.note small {
+  opacity: 0.7;
+}
+
+.note label {
+  margin-left: auto;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.facts h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.facts p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 70px auto 0;
+  padding: 24px 5vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+footer small {
+  opacity: 0.7;
+}
+
+.nowbar {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.now {
+  display: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.75);
+  font-size: 14px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.row img {
+  height: 38px;
+}
+
+.row small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero,
+  .evolve,
+  .saved,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .empty {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav a:not(.notes-btn) {
+    display: none;
+  }
+}
+
+#p1:checked ~ .page .i1,
+#p2:checked ~ .page .i2,
+#p3:checked ~ .page .i3,
+#p4:checked ~ .page .i4,
+#p5:checked ~ .page .i5,
+#p6:checked ~ .page .i6,
+#p7:checked ~ .page .i7,
+#p8:checked ~ .page .i8,
+#p9:checked ~ .page .i9,
+#p10:checked ~ .page .i10,
+#p11:checked ~ .page .i11,
+#p12:checked ~ .page .i12,
+#p13:checked ~ .page .i13,
+#p14:checked ~ .page .i14,
+#p15:checked ~ .page .i15,
+#p16:checked ~ .page .i16,
+#p17:checked ~ .page .i17,
+#p18:checked ~ .page .i18,
+#p19:checked ~ .page .i19,
+#p20:checked ~ .page .i20,
+#p21:checked ~ .page .i21,
+#p22:checked ~ .page .i22,
+#p23:checked ~ .page .i23,
+#p24:checked ~ .page .i24,
+#p25:checked ~ .page .i25,
+#p26:checked ~ .page .i26,
+#p27:checked ~ .page .i27,
+#p28:checked ~ .page .i28,
+#p29:checked ~ .page .i29,
+#p30:checked ~ .page .i30,
+#p31:checked ~ .page .i31,
+#p32:checked ~ .page .i32,
+#p33:checked ~ .page .i33,
+#p34:checked ~ .page .i34,
+#p35:checked ~ .page .i35,
+#p36:checked ~ .page .i36,
+#p37:checked ~ .page .i37,
+#p38:checked ~ .page .i38,
+#p39:checked ~ .page .i39,
+#p40:checked ~ .page .i40,
+#p41:checked ~ .page .i41,
+#p42:checked ~ .page .i42 {
+  display: block;
+}
+
+#p1:checked ~ .page .c1,
+#p2:checked ~ .page .c2,
+#p3:checked ~ .page .c3,
+#p4:checked ~ .page .c4,
+#p5:checked ~ .page .c5,
+#p6:checked ~ .page .c6,
+#p7:checked ~ .page .c7,
+#p8:checked ~ .page .c8,
+#p9:checked ~ .page .c9,
+#p10:checked ~ .page .c10,
+#p11:checked ~ .page .c11,
+#p12:checked ~ .page .c12,
+#p13:checked ~ .page .c13,
+#p14:checked ~ .page .c14,
+#p15:checked ~ .page .c15,
+#p16:checked ~ .page .c16,
+#p17:checked ~ .page .c17,
+#p18:checked ~ .page .c18,
+#p19:checked ~ .page .c19,
+#p20:checked ~ .page .c20,
+#p21:checked ~ .page .c21,
+#p22:checked ~ .page .c22,
+#p23:checked ~ .page .c23,
+#p24:checked ~ .page .c24,
+#p25:checked ~ .page .c25,
+#p26:checked ~ .page .c26,
+#p27:checked ~ .page .c27,
+#p28:checked ~ .page .c28,
+#p29:checked ~ .page .c29,
+#p30:checked ~ .page .c30,
+#p31:checked ~ .page .c31,
+#p32:checked ~ .page .c32,
+#p33:checked ~ .page .c33,
+#p34:checked ~ .page .c34,
+#p35:checked ~ .page .c35,
+#p36:checked ~ .page .c36,
+#p37:checked ~ .page .c37,
+#p38:checked ~ .page .c38,
+#p39:checked ~ .page .c39,
+#p40:checked ~ .page .c40,
+#p41:checked ~ .page .c41,
+#p42:checked ~ .page .c42 {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#p1:checked ~ .page .c1 .t1,
+#p2:checked ~ .page .c2 .t1,
+#p3:checked ~ .page .c3 .t1,
+#p4:checked ~ .page .c4 .t1,
+#p5:checked ~ .page .c5 .t1,
+#p6:checked ~ .page .c6 .t1,
+#p7:checked ~ .page .c7 .t1,
+#p8:checked ~ .page .c8 .t1,
+#p9:checked ~ .page .c9 .t1,
+#p10:checked ~ .page .c10 .t1,
+#p11:checked ~ .page .c11 .t1,
+#p12:checked ~ .page .c12 .t1,
+#p13:checked ~ .page .c13 .t1,
+#p14:checked ~ .page .c14 .t1,
+#p15:checked ~ .page .c15 .t1,
+#p16:checked ~ .page .c16 .t1,
+#p17:checked ~ .page .c17 .t1,
+#p18:checked ~ .page .c18 .t1,
+#p19:checked ~ .page .c19 .t1,
+#p20:checked ~ .page .c20 .t1,
+#p21:checked ~ .page .c21 .t1,
+#p22:checked ~ .page .c22 .t1,
+#p23:checked ~ .page .c23 .t1,
+#p24:checked ~ .page .c24 .t1,
+#p25:checked ~ .page .c25 .t1,
+#p26:checked ~ .page .c26 .t1,
+#p27:checked ~ .page .c27 .t1,
+#p28:checked ~ .page .c28 .t1,
+#p29:checked ~ .page .c29 .t1,
+#p30:checked ~ .page .c30 .t1,
+#p31:checked ~ .page .c31 .t1,
+#p32:checked ~ .page .c32 .t1,
+#p33:checked ~ .page .c33 .t1,
+#p34:checked ~ .page .c34 .t1,
+#p35:checked ~ .page .c35 .t1,
+#p36:checked ~ .page .c36 .t1,
+#p37:checked ~ .page .c37 .t1,
+#p38:checked ~ .page .c38 .t1,
+#p39:checked ~ .page .c39 .t1,
+#p40:checked ~ .page .c40 .t1,
+#p41:checked ~ .page .c41 .t1,
+#p42:checked ~ .page .c42 .t1 {
+  display: none;
+}
+
+#p1:checked ~ .page .c1 .t2,
+#p2:checked ~ .page .c2 .t2,
+#p3:checked ~ .page .c3 .t2,
+#p4:checked ~ .page .c4 .t2,
+#p5:checked ~ .page .c5 .t2,
+#p6:checked ~ .page .c6 .t2,
+#p7:checked ~ .page .c7 .t2,
+#p8:checked ~ .page .c8 .t2,
+#p9:checked ~ .page .c9 .t2,
+#p10:checked ~ .page .c10 .t2,
+#p11:checked ~ .page .c11 .t2,
+#p12:checked ~ .page .c12 .t2,
+#p13:checked ~ .page .c13 .t2,
+#p14:checked ~ .page .c14 .t2,
+#p15:checked ~ .page .c15 .t2,
+#p16:checked ~ .page .c16 .t2,
+#p17:checked ~ .page .c17 .t2,
+#p18:checked ~ .page .c18 .t2,
+#p19:checked ~ .page .c19 .t2,
+#p20:checked ~ .page .c20 .t2,
+#p21:checked ~ .page .c21 .t2,
+#p22:checked ~ .page .c22 .t2,
+#p23:checked ~ .page .c23 .t2,
+#p24:checked ~ .page .c24 .t2,
+#p25:checked ~ .page .c25 .t2,
+#p26:checked ~ .page .c26 .t2,
+#p27:checked ~ .page .c27 .t2,
+#p28:checked ~ .page .c28 .t2,
+#p29:checked ~ .page .c29 .t2,
+#p30:checked ~ .page .c30 .t2,
+#p31:checked ~ .page .c31 .t2,
+#p32:checked ~ .page .c32 .t2,
+#p33:checked ~ .page .c33 .t2,
+#p34:checked ~ .page .c34 .t2,
+#p35:checked ~ .page .c35 .t2,
+#p36:checked ~ .page .c36 .t2,
+#p37:checked ~ .page .c37 .t2,
+#p38:checked ~ .page .c38 .t2,
+#p39:checked ~ .page .c39 .t2,
+#p40:checked ~ .page .c40 .t2,
+#p41:checked ~ .page .c41 .t2,
+#p42:checked ~ .page .c42 .t2 {
+  display: inline;
+}
+
+#b1:checked ~ .page label[for="b1"] .off,
+#b2:checked ~ .page label[for="b2"] .off,
+#b3:checked ~ .page label[for="b3"] .off,
+#b4:checked ~ .page label[for="b4"] .off,
+#b5:checked ~ .page label[for="b5"] .off,
+#b6:checked ~ .page label[for="b6"] .off,
+#b7:checked ~ .page label[for="b7"] .off,
+#b8:checked ~ .page label[for="b8"] .off,
+#b9:checked ~ .page label[for="b9"] .off,
+#b10:checked ~ .page label[for="b10"] .off,
+#b11:checked ~ .page label[for="b11"] .off,
+#b12:checked ~ .page label[for="b12"] .off,
+#b13:checked ~ .page label[for="b13"] .off,
+#b14:checked ~ .page label[for="b14"] .off,
+#b15:checked ~ .page label[for="b15"] .off,
+#b16:checked ~ .page label[for="b16"] .off,
+#b17:checked ~ .page label[for="b17"] .off,
+#b18:checked ~ .page label[for="b18"] .off,
+#b19:checked ~ .page label[for="b19"] .off,
+#b20:checked ~ .page label[for="b20"] .off,
+#b21:checked ~ .page label[for="b21"] .off,
+#b22:checked ~ .page label[for="b22"] .off,
+#b23:checked ~ .page label[for="b23"] .off,
+#b24:checked ~ .page label[for="b24"] .off,
+#b25:checked ~ .page label[for="b25"] .off,
+#b26:checked ~ .page label[for="b26"] .off,
+#b27:checked ~ .page label[for="b27"] .off,
+#b28:checked ~ .page label[for="b28"] .off,
+#b29:checked ~ .page label[for="b29"] .off,
+#b30:checked ~ .page label[for="b30"] .off,
+#b31:checked ~ .page label[for="b31"] .off,
+#b32:checked ~ .page label[for="b32"] .off,
+#b33:checked ~ .page label[for="b33"] .off,
+#b34:checked ~ .page label[for="b34"] .off,
+#b35:checked ~ .page label[for="b35"] .off,
+#b36:checked ~ .page label[for="b36"] .off,
+#b37:checked ~ .page label[for="b37"] .off,
+#b38:checked ~ .page label[for="b38"] .off,
+#b39:checked ~ .page label[for="b39"] .off,
+#b40:checked ~ .page label[for="b40"] .off,
+#b41:checked ~ .page label[for="b41"] .off,
+#b42:checked ~ .page label[for="b42"] .off {
+  display: none;
+}
+
+#b1:checked ~ .page label[for="b1"] .on,
+#b2:checked ~ .page label[for="b2"] .on,
+#b3:checked ~ .page label[for="b3"] .on,
+#b4:checked ~ .page label[for="b4"] .on,
+#b5:checked ~ .page label[for="b5"] .on,
+#b6:checked ~ .page label[for="b6"] .on,
+#b7:checked ~ .page label[for="b7"] .on,
+#b8:checked ~ .page label[for="b8"] .on,
+#b9:checked ~ .page label[for="b9"] .on,
+#b10:checked ~ .page label[for="b10"] .on,
+#b11:checked ~ .page label[for="b11"] .on,
+#b12:checked ~ .page label[for="b12"] .on,
+#b13:checked ~ .page label[for="b13"] .on,
+#b14:checked ~ .page label[for="b14"] .on,
+#b15:checked ~ .page label[for="b15"] .on,
+#b16:checked ~ .page label[for="b16"] .on,
+#b17:checked ~ .page label[for="b17"] .on,
+#b18:checked ~ .page label[for="b18"] .on,
+#b19:checked ~ .page label[for="b19"] .on,
+#b20:checked ~ .page label[for="b20"] .on,
+#b21:checked ~ .page label[for="b21"] .on,
+#b22:checked ~ .page label[for="b22"] .on,
+#b23:checked ~ .page label[for="b23"] .on,
+#b24:checked ~ .page label[for="b24"] .on,
+#b25:checked ~ .page label[for="b25"] .on,
+#b26:checked ~ .page label[for="b26"] .on,
+#b27:checked ~ .page label[for="b27"] .on,
+#b28:checked ~ .page label[for="b28"] .on,
+#b29:checked ~ .page label[for="b29"] .on,
+#b30:checked ~ .page label[for="b30"] .on,
+#b31:checked ~ .page label[for="b31"] .on,
+#b32:checked ~ .page label[for="b32"] .on,
+#b33:checked ~ .page label[for="b33"] .on,
+#b34:checked ~ .page label[for="b34"] .on,
+#b35:checked ~ .page label[for="b35"] .on,
+#b36:checked ~ .page label[for="b36"] .on,
+#b37:checked ~ .page label[for="b37"] .on,
+#b38:checked ~ .page label[for="b38"] .on,
+#b39:checked ~ .page label[for="b39"] .on,
+#b40:checked ~ .page label[for="b40"] .on,
+#b41:checked ~ .page label[for="b41"] .on,
+#b42:checked ~ .page label[for="b42"] .on {
+  display: inline;
+}
+
+#b1:checked ~ .page .n1,
+#b2:checked ~ .page .n2,
+#b3:checked ~ .page .n3,
+#b4:checked ~ .page .n4,
+#b5:checked ~ .page .n5,
+#b6:checked ~ .page .n6,
+#b7:checked ~ .page .n7,
+#b8:checked ~ .page .n8,
+#b9:checked ~ .page .n9,
+#b10:checked ~ .page .n10,
+#b11:checked ~ .page .n11,
+#b12:checked ~ .page .n12,
+#b13:checked ~ .page .n13,
+#b14:checked ~ .page .n14,
+#b15:checked ~ .page .n15,
+#b16:checked ~ .page .n16,
+#b17:checked ~ .page .n17,
+#b18:checked ~ .page .n18,
+#b19:checked ~ .page .n19,
+#b20:checked ~ .page .n20,
+#b21:checked ~ .page .n21,
+#b22:checked ~ .page .n22,
+#b23:checked ~ .page .n23,
+#b24:checked ~ .page .n24,
+#b25:checked ~ .page .n25,
+#b26:checked ~ .page .n26,
+#b27:checked ~ .page .n27,
+#b28:checked ~ .page .n28,
+#b29:checked ~ .page .n29,
+#b30:checked ~ .page .n30,
+#b31:checked ~ .page .n31,
+#b32:checked ~ .page .n32,
+#b33:checked ~ .page .n33,
+#b34:checked ~ .page .n34,
+#b35:checked ~ .page .n35,
+#b36:checked ~ .page .n36,
+#b37:checked ~ .page .n37,
+#b38:checked ~ .page .n38,
+#b39:checked ~ .page .n39,
+#b40:checked ~ .page .n40,
+#b41:checked ~ .page .n41,
+#b42:checked ~ .page .n42 {
+  display: flex;
+}
+
+#p1:checked ~ .page { --c: #1f5fa8; }
+#p2:checked ~ .page { --c: #173e8c; }
+#p3:checked ~ .page { --c: #4aa3c9; }
+#p4:checked ~ .page { --c: #d4a017; }
+#p5:checked ~ .page { --c: #3fb0c0; }
+#p6:checked ~ .page { --c: #3a3f5a; }
+#p7:checked ~ .page { --c: #17b6d6; }
+#p8:checked ~ .page { --c: #1d6fe0; }
+#p9:checked ~ .page { --c: #8a4b3a; }
+#p10:checked ~ .page { --c: #8b8a4a; }
+#p11:checked ~ .page { --c: #a0642a; }
+#p12:checked ~ .page { --c: #7a3b1a; }
+#p13:checked ~ .page { --c: #2145b0; }
+#p14:checked ~ .page { --c: #4a3b66; }
+#p15:checked ~ .page { --c: #c9772a; }
+#p16:checked ~ .page { --c: #8a9aa8; }
+#p17:checked ~ .page { --c: #3a7fc4; }
+#p18:checked ~ .page { --c: #3b57a8; }
+#p19:checked ~ .page { --c: #9a2d1f; }
+#p20:checked ~ .page { --c: #3aa0d9; }
+#p21:checked ~ .page { --c: #1fb6c9; }
+#p22:checked ~ .page { --c: #4aa6a0; }
+#p23:checked ~ .page { --c: #2e7a8a; }
+#p24:checked ~ .page { --c: #5ab4e0; }
+#p25:checked ~ .page { --c: #6fa8d8; }
+#p26:checked ~ .page { --c: #2f8fd6; }
+#p27:checked ~ .page { --c: #c0821f; }
+#p28:checked ~ .page { --c: #8a3b2b; }
+#p29:checked ~ .page { --c: #2a6d4b; }
+#p30:checked ~ .page { --c: #d9601e; }
+#p31:checked ~ .page { --c: #2f78b8; }
+#p32:checked ~ .page { --c: #4a3b2d; }
+#p33:checked ~ .page { --c: #b8322a; }
+#p34:checked ~ .page { --c: #3d8a4a; }
+#p35:checked ~ .page { --c: #8a7ad0; }
+#p36:checked ~ .page { --c: #6b4a2a; }
+#p37:checked ~ .page { --c: #4a3a90; }
+#p38:checked ~ .page { --c: #3b4a63; }
+#p39:checked ~ .page { --c: #1a3a9a; }
+#p40:checked ~ .page { --c: #1f5fd6; }
+#p41:checked ~ .page { --c: #c9791a; }
+#p42:checked ~ .page { --c: #b08d2e; }
+
+#f-fresh:checked ~ .page .card:not(.fresh) { display: none; }
+#f-woody:checked ~ .page .card:not(.woody) { display: none; }
+#f-warm:checked ~ .page .card:not(.warm) { display: none; }
+#f-sweet:checked ~ .page .card:not(.sweet) { display: none; }
+
+#f-all:checked ~ .page label[for="f-all"],
+#f-fresh:checked ~ .page label[for="f-fresh"],
+#f-woody:checked ~ .page label[for="f-woody"],
+#f-warm:checked ~ .page label[for="f-warm"],
+#f-sweet:checked ~ .page label[for="f-sweet"] {
+  background: #fff;
+  color: #111;
+}
